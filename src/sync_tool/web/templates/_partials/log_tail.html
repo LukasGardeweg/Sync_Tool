@@ -1,0 +1,21 @@
+<div id="sync-log"
+     {% if not is_terminal %}hx-get="/sync/{{ run.id }}/log-partial" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+
+  <p>Status: <strong class="status-{{ run.status }}">{{ run.status }}</strong></p>
+
+  {% if run.summary_json %}
+  <p class="counts">
+    {% for key, value in run.summary_json.items() %}
+    <span>{{ key }}: {{ value }}</span>
+    {% endfor %}
+  </p>
+  {% endif %}
+
+  <div>
+    {% for e in entries %}
+    <div class="log-entry log-{{ e.level }}">[{{ e.timestamp.strftime("%H:%M:%S") }}] {{ e.message }}</div>
+    {% else %}
+    <div class="log-entry">Noch keine Log-Einträge …</div>
+    {% endfor %}
+  </div>
+</div>

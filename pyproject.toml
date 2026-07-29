@@ -1,0 +1,37 @@
+[project]
+name = "sync-tool"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Lukas Gardeweg", email = "lu.garde54@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.18.5",
+    "cryptography>=49.0.0",
+    "fastapi>=0.140.13",
+    "fitparse>=1.2.0",
+    "garminconnect>=0.3.7",
+    "garth>=0.8.0",
+    "gpxpy>=1.6.2",
+    "jinja2>=3.1.6",
+    "pydantic>=2.13.4",
+    "python-multipart>=0.0.32",
+    "python-tcxparser>=2.4.0",
+    "sqlalchemy>=2.0.51",
+    "uvicorn[standard]>=0.52.0",
+]
+
+[project.scripts]
+sync-tool = "sync_tool:main"
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.1.1",
+]

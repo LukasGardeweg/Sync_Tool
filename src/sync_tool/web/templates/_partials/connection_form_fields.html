@@ -1,0 +1,6 @@
+<div id="dynamic-fields">
+  {% for name, label, kind in fields %}
+    <label for="field-{{ name }}">{{ label }}</label>
+    <input id="field-{{ name }}" type="{{ kind }}" name="{{ name }}" required>
+  {% endfor %}
+</div>

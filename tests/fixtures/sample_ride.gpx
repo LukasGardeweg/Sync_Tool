@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="test" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Evening Ride</name>
+    <type>cycling</type>
+    <trkseg>
+      <trkpt lat="52.5200" lon="13.4050">
+        <ele>34.0</ele>
+        <time>2024-06-01T17:00:00Z</time>
+      </trkpt>
+      <trkpt lat="52.5300" lon="13.4200">
+        <ele>40.0</ele>
+        <time>2024-06-01T17:30:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

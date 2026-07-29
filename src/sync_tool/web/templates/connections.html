@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Verbindungen{% endblock %}
+{% block content %}
+<h1>Verbindungen</h1>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<table>
+  <tr><th>Name</th><th>Provider</th><th>Erstellt</th><th></th></tr>
+  {% for c in connections %}
+  <tr>
+    <td>{{ c.display_name }}</td>
+    <td>{{ provider_labels.get(c.provider_key, c.provider_key) }}</td>
+    <td>{{ c.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+    <td>
+      <form method="post" action="/connections/{{ c.id }}/delete" style="margin:0">
+        <button type="submit">Löschen</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">Noch keine Verbindungen.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Neue Verbindung</h2>
+<form method="post" action="/connections">
+  <label for="provider_key">Provider</label>
+  <select id="provider_key" name="provider_key"
+          hx-get="/connections/new" hx-target="#dynamic-fields" hx-swap="outerHTML" hx-trigger="change" hx-include="this">
+    {% for key in provider_keys %}
+    <option value="{{ key }}">{{ provider_labels.get(key, key) }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="display_name">Anzeigename (optional)</label>
+  <input id="display_name" name="display_name" type="text">
+
+  {% include "_partials/connection_form_fields.html" with context %}
+
+  <button type="submit">Verbindung anlegen</button>
+</form>
+{% endblock %}

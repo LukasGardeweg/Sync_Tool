@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Neuer Sync{% endblock %}
+{% block content %}
+<h1>Neuen Sync starten</h1>
+
+<form method="post" action="/sync/new">
+  <label for="source_connection_id">Quelle</label>
+  <select id="source_connection_id" name="source_connection_id">
+    {% for c in sources %}
+    <option value="{{ c.id }}">{{ c.display_name }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="destination_connection_id">Ziel</label>
+  <select id="destination_connection_id" name="destination_connection_id">
+    {% for c in destinations %}
+    <option value="{{ c.id }}">{{ c.display_name }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="import_path">Import-Pfad (nur für Datei-Import-Quellen, z.B. Polar-Export)</label>
+  <input id="import_path" name="import_path" type="text" placeholder="z.B. C:\Exports\polar_export.zip">
+
+  <label for="date_from">Von (nur für API-Quellen, optional)</label>
+  <input id="date_from" name="date_from" type="date">
+
+  <label for="date_to">Bis (nur für API-Quellen, optional)</label>
+  <input id="date_to" name="date_to" type="date">
+
+  <button type="submit">Sync starten</button>
+</form>
+{% endblock %}

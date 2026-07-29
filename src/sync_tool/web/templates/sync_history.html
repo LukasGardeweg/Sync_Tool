@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sync-Historie{% endblock %}
+{% block content %}
+<h1>Sync-Historie</h1>
+
+<table>
+  <tr><th>#</th><th>Quelle</th><th>Ziel</th><th>Status</th><th>Gestartet</th><th>Zusammenfassung</th></tr>
+  {% for run in runs %}
+  <tr>
+    <td><a href="/sync/{{ run.id }}">{{ run.id }}</a></td>
+    <td>{{ connections[run.source_connection_id].display_name if run.source_connection_id in connections else "?" }}</td>
+    <td>{{ connections[run.destination_connection_id].display_name if run.destination_connection_id in connections else "?" }}</td>
+    <td class="status-{{ run.status }}">{{ run.status }}</td>
+    <td>{{ run.started_at.strftime("%Y-%m-%d %H:%M") }}</td>
+    <td>
+      {% for key, value in (run.summary_json or {}).items() %}{{ key }}={{ value }} {% endfor %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Noch keine Syncs durchgeführt.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

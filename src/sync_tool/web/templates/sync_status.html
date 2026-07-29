@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sync #{{ run.id }}{% endblock %}
+{% block content %}
+<h1>Sync #{{ run.id }}: {{ source.display_name }} &rarr; {{ destination.display_name }}</h1>
+
+{% include "_partials/log_tail.html" with context %}
+{% endblock %}

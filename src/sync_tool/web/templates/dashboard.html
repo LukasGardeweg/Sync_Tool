@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Fitness Sync Tool{% endblock %}
+{% block content %}
+<h1>Historie von Polar zu Garmin übertragen</h1>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+  <div style="flex:1; min-width:280px; border:1px solid #ddd; border-radius:6px; padding:1rem;">
+    <h2>1. Polar Flow</h2>
+    {% if polar %}
+      <p>✅ Verbunden: <strong>{{ polar.display_name }}</strong></p>
+      <p style="font-size:0.85rem; color:#555;">Export-Pfad: {{ polar_path or "?" }}</p>
+      <form method="post" action="/connections/{{ polar.id }}/delete">
+        <button type="submit">Trennen</button>
+      </form>
+    {% else %}
+      <form method="post" action="/connections">
+        <input type="hidden" name="provider_key" value="polar_file_import">
+        <input type="hidden" name="display_name" value="Polar Flow">
+        <input type="hidden" name="origin" value="dashboard">
+        {% for name, label, kind in polar_fields %}
+        <label for="polar-{{ name }}">{{ label }}</label>
+        <input id="polar-{{ name }}" type="{{ kind }}" name="{{ name }}" required>
+        {% endfor %}
+        <button type="submit">Polar verbinden</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div style="flex:1; min-width:280px; border:1px solid #ddd; border-radius:6px; padding:1rem;">
+    <h2>2. Garmin Connect</h2>
+    {% if garmin %}
+      <p>✅ Verbunden: <strong>{{ garmin.display_name }}</strong></p>
+      <form method="post" action="/connections/{{ garmin.id }}/delete">
+        <button type="submit">Trennen</button>
+      </form>
+    {% else %}
+      <form method="post" action="/connections">
+        <input type="hidden" name="provider_key" value="garmin">
+        <input type="hidden" name="display_name" value="Garmin Connect">
+        <input type="hidden" name="origin" value="dashboard">
+        {% for name, label, kind in garmin_fields %}
+        <label for="garmin-{{ name }}">{{ label }}</label>
+        <input id="garmin-{{ name }}" type="{{ kind }}" name="{{ name }}" required>
+        {% endfor %}
+        <button type="submit">Garmin verbinden</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<h2 style="margin-top:2rem;">3. Übertragen</h2>
+{% if polar and garmin %}
+<form method="post" action="/dashboard/sync">
+  <button type="submit">Historie von Polar zu Garmin übertragen</button>
+</form>
+{% else %}
+<p style="color:#555;">Erst beide Verbindungen oben anlegen, dann kann die Übertragung gestartet werden.</p>
+{% endif %}
+
+{% if recent_runs %}
+<h2 style="margin-top:2rem;">Letzte Syncs</h2>
+<table>
+  <tr><th>#</th><th>Status</th><th>Gestartet</th></tr>
+  {% for run in recent_runs %}
+  <tr>
+    <td><a href="/sync/{{ run.id }}">{{ run.id }}</a></td>
+    <td class="status-{{ run.status }}">{{ run.status }}</td>
+    <td>{{ run.started_at.strftime("%Y-%m-%d %H:%M") }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p><a href="/sync/history">Vollständige Historie ansehen</a></p>
+{% endif %}
+
+<p style="margin-top:2rem; font-size:0.85rem; color:#777;">
+  Hinweis: Diese App überträgt nur in Richtung Polar → Garmin. Der umgekehrte Weg
+  (Garmin → Polar) lässt sich nicht automatisieren, da Polar keine Schnittstelle
+  für Drittanbieter zum Hochladen von Trainingseinheiten anbietet.
+</p>
+{% endblock %}

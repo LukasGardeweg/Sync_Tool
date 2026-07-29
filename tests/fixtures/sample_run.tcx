@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
+  <Activities>
+    <Activity Sport="Running">
+      <Id>2024-05-01T06:30:00.000Z</Id>
+      <Lap StartTime="2024-05-01T06:30:00.000Z">
+        <TotalTimeSeconds>1800</TotalTimeSeconds>
+        <DistanceMeters>5000</DistanceMeters>
+        <Calories>350</Calories>
+        <Track>
+          <Trackpoint>
+            <Time>2024-05-01T06:30:00.000Z</Time>
+            <Position>
+              <LatitudeDegrees>52.5200</LatitudeDegrees>
+              <LongitudeDegrees>13.4050</LongitudeDegrees>
+            </Position>
+            <DistanceMeters>0</DistanceMeters>
+            <HeartRateBpm><Value>120</Value></HeartRateBpm>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2024-05-01T07:00:00.000Z</Time>
+            <Position>
+              <LatitudeDegrees>52.5300</LatitudeDegrees>
+              <LongitudeDegrees>13.4150</LongitudeDegrees>
+            </Position>
+            <DistanceMeters>5000</DistanceMeters>
+            <HeartRateBpm><Value>150</Value></HeartRateBpm>
+          </Trackpoint>
+        </Track>
+      </Lap>
+    </Activity>
+  </Activities>
+</TrainingCenterDatabase>
