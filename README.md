@@ -32,7 +32,7 @@ The app then runs at http://127.0.0.1:8000 — the dashboard is right there.
    before syncing the full history (Garmin can start blocking uploads if too
    many happen in a short time).
 
-   ![Dashboard](SYNC_TOOL/Screenshot_Interface.png)
+   ![Dashboard](Screenshot_Interface.PNG)
 
 The separate **Connections** (`/connections`) and **New Sync** (`/sync/new`)
 pages still exist for edge cases (e.g. deleting a connection, or starting a
